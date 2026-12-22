@@ -1,0 +1,32 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+
+# SQLite local databases
+*.db
+*.db-wal
+*.db-shm
+
+# Local secrets & dev config
+appsettings.Development.json
+.env
+.env.*
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log

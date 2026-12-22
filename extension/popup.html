@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>ScopeGuard Capture</title>
+  <style>
+    body { font-family: system-ui, sans-serif; width: 320px; padding: 12px; margin: 0; font-size: 13px; color: #18181b; background: #fafafa; }
+    label { display: block; margin-top: 8px; font-weight: 500; }
+    input[type="text"], input[type="url"], input[type="password"], select, button {
+      width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px 8px;
+      border: 1px solid #cfcfd5; border-radius: 6px; background: #ffffff; font-size: 12px;
+    }
+    .mono { font-family: ui-monospace, monospace; font-size: 11px; }
+    .box { margin-top: 8px; padding: 8px; border: 1px solid #e4e4e7; border-radius: 6px; background: #ffffff; font-size: 11px; }
+    .inline { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+    .inline select { flex: 1; margin-top: 0; }
+    .inline button { width: auto; margin-top: 0; white-space: nowrap; }
+    .row { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 400; }
+    .row input { width: auto; margin: 0; }
+    button { margin-top: 10px; cursor: pointer; font-weight: 500; }
+    button.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    #status { margin-top: 8px; font-size: 12px; word-break: break-word; }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; font-size: 11px; color: #66666e; }
+  </style>
+</head>
+<body>
+  <strong>ScopeGuard Capture</strong>
+
+  <label>API local
+    <input id="apiBase" class="mono" type="url" value="http://localhost:5037">
+  </label>
+
+  <label>Projeto</label>
+  <div class="inline">
+    <select id="projectId" aria-label="Projeto">
+      <option value="">Carregando projetos…</option>
+    </select>
+    <button id="reloadProjectsBtn" type="button" title="Recarregar lista de projetos">↻</button>
+  </div>
+
+  <label>X-ScopeGuard-Token (mín. 16 caracteres)
+    <input id="token" class="mono" type="password" autocomplete="off" placeholder="ScopeGuard:CaptureToken">
+  </label>
+
+  <label>Capturar como
+    <select id="sessionKind">
+      <option value="AccountA">Sessão A</option>
+      <option value="AccountB">Sessão B</option>
+      <option value="Unauthenticated">Sem auth</option>
+    </select>
+  </label>
+
+  <label class="row">
+    <input id="enabled" type="checkbox">
+    <span>Capturar tráfego da aba com DevTools aberto</span>
+  </label>
+
+  <button id="saveBtn" class="primary" type="button">Salvar e testar conexão</button>
+  <div id="status" role="status"></div>
+
+  <details>
+    <summary>Origem desta extensão (AllowedOrigins)</summary>
+    <div class="box">
+      <code id="extOrigin" class="mono"></code>
+      <button id="copyOriginBtn" type="button">Copiar origem da extensão</button>
+    </div>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

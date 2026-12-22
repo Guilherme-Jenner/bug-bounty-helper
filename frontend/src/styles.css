@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+/* tokens e tema vivem em design-system/ (fonte única, usada também pelo protótipo) */
+@import "../../design-system/theme.tailwind.css";
+
+@layer components {
+  .btn { @apply inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-canvas px-3 py-1 hover:bg-hover disabled:opacity-50 cursor-pointer; }
+  .btn-primary { @apply border-accent-solid bg-accent-solid text-white hover:bg-accent-solid; }
+  .chip { @apply rounded-md border border-line px-2 py-0.5 text-sm text-ink-2 cursor-pointer; }
+  .chip[aria-pressed="true"] { @apply border-accent bg-accent-soft text-accent; }
+  .field { @apply rounded-md border border-line-strong bg-canvas px-2 py-1.5; }
+  .tag { @apply inline-block rounded-sm px-1.5 text-xs leading-[18px] font-medium whitespace-nowrap; }
+  .page { @apply mx-auto max-w-3xl p-6; }
+  .section-title { @apply mt-8 border-b border-line-strong pb-1 text-lg font-semibold; }
+}

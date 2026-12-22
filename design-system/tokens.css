@@ -1,0 +1,72 @@
+/* ScopeGuard: tokens. Fonte única para o app Angular e para o protótipo. */
+:root {
+  color-scheme: light;
+  /* superfícies em camadas */
+  --bg: #fafafa;
+  --canvas: #ffffff;
+  --sidebar: #f4f4f5;
+  --raised: #ffffff;
+  --hover: #ededf0;
+  --line: #e4e4e7;
+  --line-strong: #cfcfd5;
+  /* texto */
+  --text: #18181b;
+  --text-2: #4a4a52;
+  --text-3: #66666e;
+  /* acento: controle e escopo ativo */
+  --accent: #1f57d6;
+  --accent-solid: #2563eb;
+  --accent-soft: #edf2fd;
+  /* severidade (par fundo/texto) */
+  --crit-bg: #fbeaea;  --crit: #962f2f;
+  --high-bg: #fbeddf;  --high: #8a430d;
+  --med-bg:  #f7f0d5;  --med:  #6e5506;
+  --low-bg:  #eceff3;  --low:  #475569;
+  --ok-bg:   #e6f1eb;  --ok:   #2d6449;
+
+  /* tipografia */
+  --font-ui: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --fs-xs: 0.6875rem; /* 11 */
+  --fs-sm: 0.75rem;   /* 12 */
+  --fs-md: 0.8125rem; /* 13, base densa */
+  --fs-lg: 0.9375rem; /* 15 */
+  --fs-xl: 1.25rem;   /* 20 */
+  --fs-2xl: 1.625rem; /* 26 */
+
+  /* espaçamento (grade de 4px) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
+  --row: 32px;
+  --radius-sm: 4px; --radius: 6px; --radius-lg: 10px;
+  --shadow-pop: 0 12px 32px -8px rgb(24 24 27 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111113; --canvas: #141416; --sidebar: #18181b; --raised: #1c1c20; --hover: #232328;
+    --line: #27272a; --line-strong: #3b3b41;
+    --text: #ececee; --text-2: #bcbcc3; --text-3: #94949d;
+    --accent: #7ba6f7; --accent-solid: #2563eb; --accent-soft: #172238;
+    --crit-bg: #2e1b1c; --crit: #eca3a3;
+    --high-bg: #2d2116; --high: #e6ae77;
+    --med-bg:  #2a2512; --med:  #d8c477;
+    --low-bg:  #20242b; --low:  #aab6c8;
+    --ok-bg:   #172620; --ok:   #90c5a9;
+    --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111113; --canvas: #141416; --sidebar: #18181b; --raised: #1c1c20; --hover: #232328;
+  --line: #27272a; --line-strong: #3b3b41;
+  --text: #ececee; --text-2: #bcbcc3; --text-3: #94949d;
+  --accent: #7ba6f7; --accent-solid: #2563eb; --accent-soft: #172238;
+  --crit-bg: #2e1b1c; --crit: #eca3a3;
+  --high-bg: #2d2116; --high: #e6ae77;
+  --med-bg:  #2a2512; --med:  #d8c477;
+  --low-bg:  #20242b; --low:  #aab6c8;
+  --ok-bg:   #172620; --ok:   #90c5a9;
+  --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+}

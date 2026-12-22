@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "ScopeGuard Capture",
+  "version": "0.3.0",
+  "description": "Captura requisições HTTP reais e telemetria passiva de DOM/CSP/XSS na aba inspecionada no DevTools.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://localhost:5037/*", "http://127.0.0.1:5037/*"],
+  "devtools_page": "devtools.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ScopeGuard Capture"
+  }
+}

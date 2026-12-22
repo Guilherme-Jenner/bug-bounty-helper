@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScopeGuard design system</title>
+<meta name="claude:search" content="Design system and clickable prototype for ScopeGuard, a web and API security audit app for bug bounty work, in a quiet Notion and Linear style. Browse routes, compare auth sessions, review findings, edit scope rules, and read the Angular and Tailwind source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <strong>ScopeGuard</strong>
+  <div class="seg" role="group" aria-label="Modo">
+    <button id="t-app" data-mode="app">Protótipo</button>
+    <button id="t-ds" data-mode="ds">Design system</button>
+    <button id="t-code" data-mode="code">Código Angular</button>
+  </div>
+  <button class="btn" id="theme">Alternar tema</button>
+  <span class="note">Todos os dados são fictícios e nenhuma requisição é enviada</span>
+</header>
+
+<div class="view" id="v-app">
+  <aside class="side" id="side">
+    <select id="project" aria-label="Projeto"><option>Programa Alvo (exemplo)</option><option>Lab local (exemplo)</option></select>
+    <button class="search" id="open-k" aria-label="Buscar comando"><span class="txt">Buscar</span><kbd>Ctrl K</kbd></button>
+    <nav id="nav" aria-label="Principal"></nav>
+    <button class="gate" id="gate"></button>
+    <button class="fold" id="fold" aria-label="Recolher sidebar">«<span class="txt"> Recolher&nbsp;&nbsp;<kbd>[</kbd></span></button>
+  </aside>
+  <main><div class="screen" id="screen"></div></main>
+</div>
+
+<div class="view" id="v-ds" hidden><div class="screen" id="ds"></div></div>
+
+<div class="view" id="v-code" hidden>
+  <div class="codeview">
+    <nav class="files" id="files" aria-label="Arquivos"></nav>
+    <div class="source">
+      <div class="row"><code id="fname" class="grow trunc"></code><span id="copied" class="muted" role="status"></span><button class="btn" id="copy-code">Copiar arquivo</button></div>
+      <pre id="src" tabindex="0"></pre>
+    </div>
+  </div>
+</div>
+
+<dialog id="palette">
+  <input id="k-input" aria-label="Buscar comando" placeholder="Buscar tela ou ação" autocomplete="off">
+  <ul id="k-list"></ul>
+</dialog>
+
+<script src="code.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>ScopeGuard Passivo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 14px; font-size: 13px; color: #18181b; background: #fafafa; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e4e4e7; padding-bottom: 10px; }
+    .actions { display: flex; gap: 6px; }
+    button { border: 1px solid #cfcfd5; border-radius: 6px; background: #ffffff; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+    .meta { font-family: ui-monospace, monospace; font-size: 11px; color: #66666e; margin-top: 6px; word-break: break-all; }
+    h2 { font-size: 13px; margin: 16px 0 6px; border-bottom: 1px solid #e4e4e7; padding-bottom: 4px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-family: ui-monospace, monospace; font-size: 12px; }
+    .alert { margin-top: 8px; padding: 6px 8px; border: 1px solid #962f2f; border-radius: 6px; background: #fbeaea; color: #962f2f; font-size: 12px; display: none; }
+    .item { padding: 6px 8px; border: 1px solid #e4e4e7; border-radius: 6px; background: #ffffff; margin-top: 6px; font-size: 12px; }
+    .item.med { border-color: #d8c477; background: #f7f0d5; color: #6e5506; }
+    .item.low { border-color: #cfcfd5; background: #eceff3; color: #475569; }
+    .empty { color: #66666e; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>ScopeGuard — DOM Vivo &amp; Captura</strong>
+      <div id="url" class="meta">Nenhuma aba inspecionada ainda.</div>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn" type="button">Inspecionar DOM</button>
+      <button id="resetBtn" type="button">Zerar contadores</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <span id="captured">Capturadas: 0</span>
+    <span id="outOfScope">Fora do escopo: 0</span>
+    <span id="apiErrors">Erros API/Auth: 0</span>
+  </div>
+  <div id="apiAlert" class="alert" role="alert"></div>
+
+  <h2>Reflexão no DOM renderizado (query &amp; hash da SPA)</h2>
+  <div id="reflected" class="empty">Nenhum parâmetro ou hash refletido no DOM atual.</div>
+
+  <h2>Elementos dinâmicos de atenção no DOM</h2>
+  <div id="domFindings" class="empty">Nenhum elemento sensível (iframe[srcdoc], javascript:, base[href]).</div>
+
+  <script src="panel.js"></script>
+</body>
+</html>

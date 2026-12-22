@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScopeGuard.Application\ScopeGuard.Application.csproj" />
+    <ProjectReference Include="..\ScopeGuard.Infrastructure\ScopeGuard.Infrastructure.csproj" />
+    <ProjectReference Include="..\ScopeGuard.Domain\ScopeGuard.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

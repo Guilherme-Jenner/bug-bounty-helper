@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScopeGuard.Api/ScopeGuard.Api.csproj" />
+    <Project Path="src/ScopeGuard.Application/ScopeGuard.Application.csproj" />
+    <Project Path="src/ScopeGuard.Domain/ScopeGuard.Domain.csproj" />
+    <Project Path="src/ScopeGuard.Infrastructure/ScopeGuard.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScopeGuard.UnitTests/ScopeGuard.UnitTests.csproj" />
+  </Folder>
+</Solution>

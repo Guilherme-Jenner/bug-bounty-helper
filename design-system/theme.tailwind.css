@@ -1,0 +1,44 @@
+/* Tailwind CSS v4. Importado por frontend/src/styles.css, depois de "tailwindcss" */
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-soft: var(--accent-soft);
+  --color-crit: var(--crit);  --color-crit-bg: var(--crit-bg);
+  --color-high: var(--high);  --color-high-bg: var(--high-bg);
+  --color-med: var(--med);    --color-med-bg: var(--med-bg);
+  --color-low: var(--low);    --color-low-bg: var(--low-bg);
+  --color-ok: var(--ok);      --color-ok-bg: var(--ok-bg);
+
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono);
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-md);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-pop: var(--shadow-pop);
+}
+
+@layer base {
+  body { @apply bg-bg text-ink font-sans text-base antialiased; }
+  .font-mono { font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+}
